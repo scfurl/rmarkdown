@@ -1,0 +1,18 @@
+schema_version = 1
+id = "rmarkdown"
+name = "RMarkdown"
+version = "0.1.0"
+description = "Basic R Markdown (.Rmd) support for Zed: Markdown syntax with R code fences and inline R injections."
+authors = ["you <you@example.com>"]
+repository = ""
+
+# Register our language config file
+languages = [
+  "languages/rmarkdown"
+]
+
+# Define the markdown grammar that we're reusing
+[grammars.markdown]
+repository = "https://github.com/tree-sitter-grammars/tree-sitter-markdown"
+rev = "62516e8c78380e3b51d5b55727995d2c511436d8"
+path = "tree-sitter-markdown"

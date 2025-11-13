@@ -1,0 +1,5 @@
+name = "RMarkdown"
+scope = "text.rmarkdown"
+grammar = "markdown"
+path_suffixes = ["Rmd", "rmd"]
+roots = ["_quarto.yml", "_quarto.yaml"]
