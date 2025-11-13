@@ -14,17 +14,3 @@
  (#match? @info "^\{[Rr]([^}]*)\}$")
  (#set! injection.language "r"))
 
-; Inline R: backtick code starting with "r "
-((inline_code) @span
- (#match? @span "^`[Rr]\\s+.+`$")
- (#set! injection.language "r")
- (#set! injection.include-children true))
-
-; YAML front matter: treat as YAML to allow further injections
-((yaml_front_matter
-   (content) @injection.content)
- (#set! injection.language "yaml"))
-
-((front_matter) @injection.content
- (#set! injection.language "yaml"))
-
