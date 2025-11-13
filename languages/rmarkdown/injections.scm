@@ -11,6 +11,6 @@
 ((fenced_code_block
    (info_string) @info
    (code_fence_content) @injection.content)
- (#match? @info "^\{[Rr]([^}]*)\}$")
+ (#match? @info "^\\{[Rr]")
  (#set! injection.language "r"))
 
