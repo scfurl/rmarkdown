@@ -1,57 +1,54 @@
-; Syntax highlighting for RMarkdown files
-
-; Headings
-(atx_heading (inline) @markup.heading)
-(setext_heading (paragraph) @markup.heading)
+; RMarkdown syntax highlighting
+; Aligned with built-in Markdown to support background colors and proper styling
 
 [
-  (atx_h1_marker)
-  (atx_h2_marker)
-  (atx_h3_marker)
-  (atx_h4_marker)
-  (atx_h5_marker)
-  (atx_h6_marker)
-  (setext_h1_underline)
-  (setext_h2_underline)
-] @markup.heading.marker
-
-; Code blocks - this is what creates the background highlight
-(fenced_code_block) @embedded
-
-; Code block delimiters
-[
-  (fenced_code_block_delimiter)
-] @punctuation.delimiter
-
-; Info string (language name like 'r' or '{r}')
-(info_string) @attribute
-
-; Links
-[
-  (link_destination)
-] @link
+  (paragraph)
+  (indented_code_block)
+  (pipe_table)
+] @text
 
 [
-  (link_label)
-] @link
+  (atx_heading)
+  (setext_heading)
+  (thematic_break)
+] @title.markup
 
-; Lists
+(setext_heading
+  (paragraph) @title.markup)
+
 [
   (list_marker_plus)
   (list_marker_minus)
   (list_marker_star)
   (list_marker_dot)
   (list_marker_parenthesis)
-  (thematic_break)
-] @punctuation.special
+] @punctuation.list_marker.markup
 
-; Block quotes
 [
-  (block_continuation)
   (block_quote_marker)
-] @punctuation.special
+  (block_continuation)
+] @punctuation.markup
 
-; Escape sequences
+(pipe_table_header
+  "|" @punctuation.markup)
+
+(pipe_table_row
+  "|" @punctuation.markup)
+
+(pipe_table_delimiter_row
+  "|" @punctuation.markup)
+
+(pipe_table_delimiter_cell
+  "-" @punctuation.markup)
+
 [
-  (backslash_escape)
-] @string.escape
+  (fenced_code_block_delimiter)
+  (info_string)
+] @punctuation.embedded.markup
+
+(fenced_code_block
+  (code_fence_content) @text.literal.block.markup)
+
+(link_reference_definition) @link_text.markup
+
+(link_destination) @link_uri.markup
